@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --synth-bg: #1e2228;
+    --synth-panel: #272c35;
+    --synth-bezel: #15181d;
+    --crt-bg: #08130d;
+    --crt-phosphor: #34d399;
+    --amber-led: #f59e0b;
+    --danger-led: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Brushed gunmetal aluminum texture for the Sphincter Synth 3000 */
+.brushed-metal {
+  background-color: #242931;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #2d333d 0%, #20242c 55%, #191d24 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6),
+    0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Recessed oscilloscope screen with subtle CRT scanlines */
+.crt-screen {
+  background: radial-gradient(ellipse at center, #0e2217 0%, #06100b 100%);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.9),
+    inset 0 0 18px rgba(16, 185, 129, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  border-radius: inherit;
+}
+
+/* Corporate intranet brushed header */
+.corp-header {
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-bottom: 2px solid #94a3b8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+}
+
+/* Tactile synth range slider */
+input[type='range'].synth-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #12151a;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].synth-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 50%, #64748b 100%);
+  border: 1px solid #0f172a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 5px rgba(0, 0, 0, 0.7);
+  cursor: grab;
+  transition: transform 0.08s ease;
+}
+
+input[type='range'].synth-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+}
+
+input[type='range'].synth-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 50%, #64748b 100%);
+  border: 1px solid #0f172a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 5px rgba(0, 0, 0, 0.7);
+  cursor: grab;
+}
+
+/* Big arcade squeeze button */
+.squeeze-btn {
+  background: radial-gradient(circle at 35% 30%, #f97316 0%, #dc2626 55%, #991b1b 100%);
+  box-shadow:
+    inset 0 3px 4px rgba(255, 255, 255, 0.35),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.5),
+    0 6px 0 #5c1010,
+    0 10px 22px rgba(220, 38, 38, 0.35);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
+  touch-action: none;
+  user-select: none;
+}
+
+.squeeze-btn:hover {
+  filter: brightness(1.06);
+}
+
+.squeeze-btn.is-pressed {
+  transform: translateY(5px) scale(0.985);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.6),
+    0 1px 0 #5c1010,
+    0 0 28px rgba(249, 115, 22, 0.65);
+  background: radial-gradient(circle at 50% 45%, #fb923c 0%, #ef4444 55%, #b91c1c 100%);
+}
+
+/* Stage animations */
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stinkFloat {
+  0% {
+    opacity: 0.92;
+    transform: translate(0, 0) scale(0.65);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(-10px, -26px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -62px) scale(1.45);
+  }
+}
+
+.animate-stink {
+  animation: stinkFloat 1.5s ease-out forwards;
+}
+
+@keyframes sweatDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.animate-sweat {
+  animation: sweatDrop 1.1s ease-in infinite;
+}
+
+@keyframes chairJiggle {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  20% { transform: rotate(-6deg) translateX(-4px); }
+  45% { transform: rotate(7deg) translateX(5px); }
+  70% { transform: rotate(-5deg) translateX(-3px); }
+  85% { transform: rotate(3deg) translateX(2px); }
+}
+
+.animate-chair-jiggle {
+  animation: chairJiggle 0.48s ease-in-out;
+  transform-origin: center bottom;
+}
+
+@keyframes penguinWaddle {
+  0% { transform: translateX(0) rotate(0deg); }
+  18% { transform: translateX(24px) rotate(-9deg); }
+  36% { transform: translateX(52px) rotate(9deg); }
+  54% { transform: translateX(84px) rotate(-10deg); }
+  72% { transform: translateX(120px) rotate(10deg); }
+  100% { transform: translateX(185px) rotate(-6deg); opacity: 0.25; }
+}
+
+.animate-penguin-waddle {
+  animation: penguinWaddle 1.5s ease-in-out forwards;
+  transform-origin: center bottom;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 0.7s ease-out infinite;
+  transform-origin: center;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #16191f;
+}
+::-webkit-scrollbar-thumb {
+  background: #3b4252;
+  border-radius: 3px;
+}
